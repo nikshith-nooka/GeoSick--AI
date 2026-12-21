@@ -30,7 +30,7 @@ jobs:
       - run: npx vitest run --coverage --coverage.include='services/**' --coverage.reporter=text-summary --coverage.reporter=json-summary --reporter=default --reporter=junit --outputFile.junit=reports/unit.xml
       - run: npm run build
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unit-junit-and-coverage
           path: |
@@ -53,7 +53,7 @@ jobs:
           HOME: /root
           PLAYWRIGHT_JUNIT_OUTPUT_NAME: reports/e2e.xml
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-junit-and-results
           path: |
